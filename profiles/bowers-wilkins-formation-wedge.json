@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "bowers-wilkins-formation-wedge",
+  "displayName": "Bowers & Wilkins Formation Wedge",
+  "manufacturer": "Bowers & Wilkins",
+  "model": "Formation Wedge",
+  "firstRelease": 2019,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_airplay._tcp",
+    "modelHints": [
+      "Formation Wedge"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay2",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "buffer": "AirPlay 2 buffered/realtime stream; receiver latency not documented.",
+      "quirks": [
+        "AirPlay 2, Spotify Connect, Roon Ready, Bluetooth; streams up to 96 kHz/24-bit inside the Formation mesh.",
+        "Speakers sync each other over B&W's own mesh (claimed ~1 microsecond between Formation units); SuperAudio should feed one Formation product, not each one, if they are grouped in the B&W app.",
+        "Whether it also answers legacy AirPlay 1 (RAOP) senders is not documented — test before relying on it."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": null,
+    "dfsChannels": null,
+    "wpa3": null,
+    "ethernet": true,
+    "meshRadio": "Formation mesh (B&W proprietary, 5 GHz incl. DFS channels), speaker to speaker only",
+    "diagnostics": null,
+    "knownIssues": [
+      "Review: 'a pair of 2.4GHz receiver/transmitters in each speaker for communication with the music source' and a 5 GHz pair for the Formation mesh — so the home router link is 2.4 GHz.",
+      "The Formation mesh hops across standard 5 GHz and DFS channels looking for clean air; a busy 5 GHz router nearby can share that spectrum.",
+      "Setup only through the Bowers & Wilkins Home/Music app (Bluetooth during setup, keep the phone close); with Ethernet plugged in the Wi-Fi step is skipped."
+    ],
+    "advice": [
+      "Only one Formation speaker needs a strong link to your router; the others talk to it over their own mesh. Put that one nearest the router, or wire it with Ethernet.",
+      "Its link to your router is 2.4 GHz. If it drops out where both bands share one name (Smart Connect / band steering), give 2.4 GHz its own name and join it there.",
+      "If the sound breaks up in bursts, pick a quieter 2.4 GHz channel (1, 6 or 11) and set the 2.4 GHz width to 20 MHz."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://hometheaterhifi.com/reviews/speaker/bookshelf/bowers-wilkins-formation-duo-wireless-speakers-review/",
+      "https://www.cepro.com/news/bowers_wilkins_formation_wireless_multiroom_audio",
+      "https://www.soundandvision.com/content/formation-wireless-technology-explained",
+      "https://manuals.online/bowers-and-wilkins/speakers/formation-wedge/user-manual/1uzqa",
+      "https://manualslib.mx/manual/139534/Bowers-And-Wilkins-Formation-Wedge.html?page=3"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "Formation suite (2019): Wedge, Duo, Bar, Bass, Audio, Flex share the same radio platform and mesh, so this profile stands in for its siblings until each gets its own. The 2.4 GHz router link comes from a Formation Duo review, applied to the Wedge as a sibling; Ethernet on the Wedge is from its manual. Not verified on hardware by SuperAudio."
+}

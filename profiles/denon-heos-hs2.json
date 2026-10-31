@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "denon-heos-hs2",
+  "displayName": "Denon HEOS 1 / 3 / 5 / 7 (HS2)",
+  "manufacturer": "Denon",
+  "model": "HEOS 1 HS2, HEOS 3 HS2, HEOS 5 HS2, HEOS 7 HS2",
+  "firstRelease": 2016,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "HEOS"
+    ],
+    "macOUI": [
+      "00:05:CD",
+      "00:06:78",
+      "8C:A9:6F",
+      "94:4F:4C"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay2",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "buffer": "HEOS wireless speaker. Buffer not measured.",
+      "quirks": [
+        "AirPlay support on the standalone HEOS 1/3/5/7 HS2 speakers is less certain than on the receivers: Denon's 2018 AirPlay 2 release named only HEOS AVRs, the ND8006 and the HEOS HomeCinema HS2; a later Denon support page says all HEOS Built-in devices support AirPlay except the HEOS Amp, Link and Drive. Confirm the speaker shows up in the AirPlay menu before relying on it.",
+        "First-generation (HS1, 2014–2015) HEOS speakers are absent from every AirPlay 2 list found; they are not covered by this profile.",
+        "Whether the speaker accepts a plain AirPlay 1 (RAOP) sender is untested."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11a/b/g/n/ac (Wi-Fi 5)",
+    "channelWidthsMHz": [],
+    "dfsChannels": null,
+    "wpa3": null,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "HEOS app > Settings > My Devices > (speaker) > Advanced > Network / Wireless performance.",
+    "knownIssues": [
+      "Power saving: after about 20 minutes idle the speaker drops to a network-standby state, and if it loses the network for more than 60 minutes it enters 'Deep Standby' (front LED off) and stays unreachable until someone presses volume or mute on the speaker. Setting Power Saving to 'Quick Start' in the HEOS app keeps it from going into Deep Standby.",
+      "'Wireless Power Saving' switches the Wi-Fi radio off while an Ethernet cable is plugged in, so a speaker moved from cable to Wi-Fi needs the cable removed (not just the router changed) for Wi-Fi to come back.",
+      "HEOS 1 owners report the speaker going 'unavailable' to other apps until it is rebooted, on both wired and Wi-Fi setups.",
+      "On mesh and band-steered (one-name) networks HEOS speakers are reported to drop off; the usual fix is a cable or a fixed band."
+    ],
+    "advice": [
+      "These speakers have an Ethernet port. If one keeps dropping, a cable to the router or a mesh satellite is the most reliable fix.",
+      "In the HEOS app, set the speaker's power saving to 'Quick Start' so it doesn't fall into Deep Standby and vanish.",
+      "If the speaker disappears and won't come back, press its volume or mute button to wake it, then restart it if needed.",
+      "Use WPA2 (AES) security on the network it joins; WPA3 support is not documented."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://manuals.denon.com/HEOS75HS2/ALL/EN/OKNRSYjytsfrgz.php",
+      "https://manuals.denon.com/HEOS31HS2/ALL/EN/DRDZSYvvrhvacp.php",
+      "https://manuals.denon.com/HEOS1/ALL/EN/PCIRSYcfocmihq.php",
+      "https://www.manualslib.com/manual/961137/Denon-Heos-7.html?page=43",
+      "https://www.manualslib.com/manual/961137/Denon-Heos-7.html?page=39",
+      "https://www.au.denon.com/au/heos5hs2",
+      "https://support-uk.denon.com/app/answers/detail/a_id/16885/~/streaming-music/audio-to-heos-built-in-devices-via-apple-airplay",
+      "https://support-eu.denon.com/app/answers/detail/a_id/20394/~/heos-device-supporting-airplay-2",
+      "https://www.pooraudiophile.com/2018/09/denon-marantz-heos-airplay2-compatibility-list.html",
+      "https://community.home-assistant.io/t/heos-unavailable-requiring-ha-restart/124259"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for the second-generation HEOS speakers. Siblings: HEOS 1 HS2 (battery option via the Go Pack), HEOS 3 HS2, HEOS 5 HS2, HEOS 7 HS2; HEOS HomeCinema HS2 and HEOS Bar are soundbars with the same platform. Network hardware (dual-band 802.11a/b/g/n/ac, RJ-45) is documented in Denon's manuals; the AirPlay status of the speakers themselves is the weakest fact here (Denon's support pages would not load during research). Confidence is 'community' for that reason. Never verified on hardware."
+}

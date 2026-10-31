@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "bowers-wilkins-zeppelin-wireless",
+  "displayName": "Bowers & Wilkins Zeppelin Wireless (2015)",
+  "manufacturer": "Bowers & Wilkins",
+  "model": "Zeppelin Wireless (2015)",
+  "firstRelease": 2015,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "Zeppelin Wireless",
+      "ZeppelinWireless"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "RTP timestamp-based AirPlay 1 buffer; latency not documented or measured.",
+      "quirks": [
+        "AirPlay 1 only (also Spotify Connect and Bluetooth 4.1 aptX). B&W confirmed it would not get AirPlay 2.",
+        "Supports Apple Wireless Accessory Configuration (WAC); the fallback setup network is called 'ZeppelinWireless_Setup' with a web page at 192.168.10.1.",
+        "Newer platform than the A5/A7 — do not assume the A5 quirks carry over without testing."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11n",
+    "dfsChannels": null,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "5 GHz support is from a review ('works with 5 GHz networks, which the first Zeppelin Air would not join'), not a B&W spec line.",
+      "Switching to a different Wi-Fi network needs a reset and fresh setup; changing from wired back to wireless also needs a reset (manual).",
+      "Predates WPA3 (2015)."
+    ],
+    "advice": [
+      "This speaker can use 2.4 GHz or 5 GHz. If it drops out on a router that combines both bands under one name, try a separate 5 GHz name for it — 5 GHz is usually less crowded.",
+      "It can't join a WPA3-only network. Use WPA2, or WPA2/WPA3 mixed mode.",
+      "Moving it to a new network means resetting it and setting it up again.",
+      "If an Ethernet cable can reach it, plug it into the router: a wired speaker never drops because of Wi-Fi. The Zeppelin Wireless has an Ethernet socket on the back; choose 'Wired Ethernet' on its setup page."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://www.bowerswilkins.com/sites/default/files/2018-08/Zeppelin-Wireless-manual.pdf",
+      "https://www.appgefahren.de/test-zeppelin-wireless-bowers-wilkins-159120.html",
+      "https://www.expertreviews.co.uk/tvs-entertainment/media-streamers/1404077/bowers-wilkins-zeppelin-wireless-review/2",
+      "https://www.whathifi.com/news/bw-confirms-airplay-2-wont-be-coming-to-its-existing-wireless-speakers",
+      "https://fccid.io/2ACIXZW"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "Launched October 2015. Official manual: inputs 'Network (RJ45 Ethernet or Wi-Fi)', Bluetooth 4.1 Class 2, Spotify Connect, setup via Bowers & Wilkins Control, WAC or a browser. Probably FCC ID 2ACIX-ZW (B&W Group Ltd, 'wireless music system', model ZW, 2015) — fccid.io is behind a bot wall so the test report's Wi-Fi bands were not read. Not verified on hardware by SuperAudio."
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "sonos-era-300",
+  "displayName": "Sonos Era 300",
+  "manufacturer": "Sonos",
+  "model": "Era 300",
+  "firstRelease": 2023,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_sonos._tcp",
+    "modelHints": [
+      "Era 300"
+    ],
+    "macOUI": [
+      "00:0E:58",
+      "94:9F:3E"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "sonos",
+      "codec": {
+        "format": "aac-lc",
+        "sampleRate": 44100,
+        "channels": 2,
+        "container": "adts",
+        "compressed": true
+      },
+      "buffer": "Renderer buffer, variable session-to-session, not exposed via UPnP (see Playbar gen 1 profile).",
+      "transport": {
+        "scheme": "x-rincon-mp3radio",
+        "metadataRequired": false,
+        "metadataNote": "Empty metadata; DIDL-Lite returns UPnP error 714 on Playbar gen 1 (assumed same)."
+      },
+      "quirks": [
+        "airplay-capable: yes. Spacelab Audio prefers to drive an AirPlay-capable Sonos over AirPlay 1 (legacy RAOP, plaintext POST /auth-setup first) as the anchor and group older Sonos under it over UPnP so SonosNet relays the same stream (verified on One SL; unverified on this model). The UPnP/HTTP sink below is the fallback.",
+        "x-rincon-mp3radio:// URI with empty metadata; start the audio pump before SetAVTransportURI (same as Playbar gen 1).",
+        "Grouped Sonos must be fed via the group coordinator only, or members drift."
+      ],
+      "volumeScale": {
+        "type": "percent",
+        "min": 0,
+        "max": 100,
+        "muted": null
+      },
+      "knownFirmware": []
+    },
+    "control": {
+      "volumeEventSource": "upnp-eventing",
+      "subscriptionEndpoint": "/MediaRenderer/RenderingControl/Event",
+      "powerEventSource": "none",
+      "irCodesLearned": false,
+      "fallbackStrategy": "Poll RenderingControl::GetVolume on demand."
+    }
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11ax (Wi-Fi 6), 2.4 + 5 GHz",
+    "dfsChannels": null,
+    "wpa3": true,
+    "ethernet": false,
+    "meshRadio": null,
+    "diagnostics": "No SonosNet, so no Network Matrix. http://<ip>:1400/support/review may still answer (undocumented). The Sonos app's About My System shows WM:1 = on home Wi-Fi.",
+    "knownIssues": [
+      "Does not support SonosNet: always on home Wi-Fi, even when other Sonos are wired and SonosNet is on (Sonos support).",
+      "No built-in Ethernet port; wired only via Sonos's USB-C Line-In + Ethernet combo adapter (which turns its Wi-Fi off).",
+      "Owners report it jumping to 5 GHz on a shared network name even when they want 2.4 GHz (community).",
+      "5 GHz DFS channels (52-144) are not documented by Sonos; owners report some Sonos failing to join on DFS channels and others failing on 149-165. Router-specific (community).",
+      "Mesh Wi-Fi: reports are mixed; Sonos sometimes struggles when a mesh roams it between nodes or uses band steering (community)."
+    ],
+    "advice": [
+      "This speaker never uses SonosNet; it always needs a good home Wi-Fi signal (or Sonos's USB-C Ethernet adapter).",
+      "It prefers 5 GHz. If it won't see your 5 GHz network, try a 5 GHz channel outside 52-144 (radar-shared 'DFS' channels).",
+      "If it drops out where Wi-Fi is weak, move a Wi-Fi access point closer rather than adding a Sonos Boost — a Boost won't help it."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://support.sonos.com/en-us/article/supported-wifi-modes-and-security-standards-for-sonos-products",
+      "https://support.sonos.com/en-us/article/choose-between-a-wireless-and-wired-sonos-setup",
+      "https://support.sonos.com/en/article/sonos-s2-compatibility",
+      "https://support.sonos.com/article/stream-airplay-audio-to-sonos",
+      "https://en.community.sonos.com/speakers-229128/sonos-boost-6882530",
+      "https://community.zyxel.com/en/discussion/comment/77773",
+      "https://9to5mac.com/2023/03/07/sonos-era-300-and-100-speakers-launch/"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "Era 300 (2023, spatial audio). S2 only. AirPlay 2 native (airplay-capable: yes; AirPlay 1/RAOP acceptance unverified). Wi-Fi 6 on 2.4 + 5 GHz, WPA3. NO SonosNet and no Ethernet port (USB-C combo adapter only). Also Bluetooth and USB-C line-in via adapter."
+}

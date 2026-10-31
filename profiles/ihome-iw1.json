@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ihome-iw1",
+  "displayName": "iHome iW1",
+  "manufacturer": "iHome",
+  "model": "iW1",
+  "firstRelease": 2011,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "iW1"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "AirPlay 1 battery speaker on a charging base (SDI Technologies, FCC ID EMOIW1, granted 2011-07-14).",
+        "Setup via the iHome Connect iOS app with the device docked, or by joining the speaker's 'iHome Setup' network and browsing to 169.254.1.1.",
+        "Network LED: solid green = on Wi-Fi, blinking red = not connected. Joining can take up to 60 s."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g",
+    "channelWidthsMHz": [
+      20
+    ],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": false,
+    "meshRadio": null,
+    "diagnostics": "Front network LED only (green = connected, red blinking = not).",
+    "knownIssues": [
+      "Retail listings: Wi-Fi Certified for 802.11b and 802.11g — so 2.4 GHz only. Its sibling iW4 (EMOIW4) is filed at 2412–2462 MHz (2.4 GHz channels 1–11).",
+      "Battery operation and the speaker leaving its base can drop it off Wi-Fi; iHome's reset is power-cycle and wait 30 s."
+    ],
+    "advice": [
+      "This speaker can only use 2.4 GHz Wi-Fi. If your router puts 2.4 GHz and 5 GHz under one network name (often called Smart Connect or band steering) and the speaker drops out or won't join, give the 2.4 GHz band its own name and connect the speaker to that.",
+      "Make sure your router's 2.4 GHz band allows older 802.11b/g devices and uses channel 1–11 (outside the US, channels 12–13 won't work).",
+      "Use WPA2 security; this speaker predates WPA3.",
+      "If music cuts out in bursts, the 2.4 GHz air may be crowded: set your router's 2.4 GHz channel to 1, 6 or 11 (whichever neighbours use least) and its channel width to 20 MHz."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://www.manualsdir.com/manuals/126127/ihome-airplay-iw1.html?page=8",
+      "https://fccid.io/EMOIW1",
+      "https://fccid.io/EMOIW4",
+      "https://www.abt.com/iHome-AirPlay-Black-Wireless-Audio-System-IW1BC/p/57619.html"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. iHome's first AirPlay speaker (2011). The 802.11b/g figure is from retail listings; the FCC test report for EMOIW1 was not readable during research."
+}

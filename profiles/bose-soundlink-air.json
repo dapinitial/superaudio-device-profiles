@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "bose-soundlink-air",
+  "displayName": "Bose SoundLink Air",
+  "manufacturer": "Bose",
+  "model": "SoundLink Air digital music system",
+  "firstRelease": 2012,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "SoundLink Air"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "AirPlay 1 only (no Bluetooth, no Bose app). Sold roughly 2012–2014.",
+        "Reviewers noted a 3–4 second delay when starting or resuming a track — typical AirPlay 1 buffering; SuperAudio's own sync covers it.",
+        "Setup is via a USB cable to a Mac/PC and Bose's Wi-Fi setup application (or the speaker's temporary setup network). It remembers the last four networks; moving it to a new network means running setup again."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": null,
+    "dfsChannels": null,
+    "wpa3": null,
+    "ethernet": false,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Bose does not publish the Wi-Fi standard or bands; 2.4 GHz-only is inferred from its 2012 AirPlay-module generation and is NOT confirmed.",
+      "Bose support: the speaker must be in range of the router itself — being near the phone or Mac does not help.",
+      "Bose support: if the router uses MAC address filtering or a device limit, the speaker must be allowed or it will fail to join.",
+      "Reviewers were told to change the router's Wi-Fi channel to improve connectivity."
+    ],
+    "advice": [
+      "If the speaker won't join or drops out and your router combines 2.4 GHz and 5 GHz under one name, try giving the 2.4 GHz band its own name and connecting the speaker to that.",
+      "If your router uses MAC filtering or limits how many devices can connect, add this speaker to the allowed list.",
+      "Keep the speaker in good range of the router or a mesh point — closeness to your phone or Mac doesn't matter.",
+      "If music cuts out in bursts, the 2.4 GHz air may be crowded: set your router's 2.4 GHz channel to 1, 6 or 11 (whichever neighbours use least) and its channel width to 20 MHz."
+    ],
+    "confidence": "inferred",
+    "sources": [
+      "https://www.bose.co.nz/en_nz/support/article/setting-up-your-system-video-included-soundlink-air.html",
+      "https://support.bose.com/s/article/sla-speakerwireless-cannot-connect-to-wi-fi-network-during-set-up---ka08c000000hahsaaq",
+      "https://www.ilounge.com/index.php/reviews/entry/bose-soundlink-air-airplay-digital-music-system",
+      "https://www.digit.in/reviews/audio-video/bose-soundlink-air-review-3387.html"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. The Wi-Fi band is NOT documented by Bose — the 2.4 GHz entry is an inference and should be replaced by an owner's observation (e.g. the router's client list showing which band it joined). Optional battery pack made it portable."
+}

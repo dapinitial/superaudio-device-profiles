@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "denon-avr-x-heos",
+  "displayName": "Denon AVR-X with HEOS (AirPlay 2, 2017+)",
+  "manufacturer": "Denon",
+  "model": "AVR-X series with HEOS Built-in (X1400H…X8500H, X1500H…, X1600H…, X1700H…, X1800H/X2800H/X3800H…)",
+  "firstRelease": 2017,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "AVR-X1400H",
+      "AVR-X1500H",
+      "AVR-X1600H",
+      "AVR-X1700H",
+      "AVR-X2400H",
+      "AVR-X2500H",
+      "AVR-X2600H",
+      "AVR-X2700H",
+      "AVR-X3400H",
+      "AVR-X3500H",
+      "AVR-X3600H",
+      "AVR-X3700H",
+      "AVR-X4400H",
+      "AVR-X4500H",
+      "AVR-X6300H",
+      "HEOS AVR"
+    ],
+    "macOUI": [
+      "00:05:CD",
+      "00:06:78",
+      "8C:A9:6F",
+      "94:4F:4C"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay2",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "buffer": "AirPlay 2 receiver with HEOS. Buffer not measured; AirPlay 2 receivers buffer ~2 s plus the AVR's DSP delay.",
+      "quirks": [
+        "AirPlay 2 arrived by firmware in August 2018 for the 2017 X*400H generation (and the 2016 AVR-X6300H); 2018+ X*500H models shipped with it.",
+        "Like most AirPlay 2 receivers it also advertises a legacy AirPlay (_raop._tcp) service; whether it accepts a plain AirPlay 1 (RAOP) sender from SuperAudio is untested.",
+        "Starting AirPlay switches the receiver's input to HEOS Music / AirPlay; changing input on the receiver silences the stream.",
+        "Firmware of 25 June 2020 (U24) knocked some 2016/2017 HEOS receivers off the network entirely; Denon's fix was a later update or a factory-firmware restore (which wipes settings).",
+        "AirPlay only works when Network Control is 'Always On' or the receiver is already on (see network.knownIssues)."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11a/b/g/n (2017–2019); 802.11a/b/g/n/ac (Wi-Fi 5) from the 2020 X*700H generation",
+    "channelWidthsMHz": [],
+    "dfsChannels": null,
+    "wpa3": null,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "Setup menu > Network > Information on the on-screen display; the HEOS app shows the network the receiver joined.",
+    "knownIssues": [
+      "Denon/Marantz receivers ship with 'Network Control' set to 'Off in Standby': when the receiver is switched off its network goes to sleep and it vanishes from AirPlay until someone presses power. 'Always On' keeps it reachable (and lets AirPlay wake it) at the cost of a few watts of standby power.",
+      "Owners report the receiver failing to join when the router has Protected Management Frames (PMF, used by WPA3 and WPA2/WPA3 mixed mode) set to 'capable' or 'required'; WPA2-PSK (AES) alone fixes it. Manuals for the 2020+ models (e.g. AVR-X1700H) list WPA3-SAE, so WPA3 support depends on model and firmware.",
+      "WEP is not supported on the newer models.",
+      "Firmware update U24 (June 2020) caused a total loss of network on a small number of 2016/2017 HEOS models (Denon said under 0.1%).",
+      "On mesh systems and band-steered (one-name) networks, HEOS receivers are reported to drop off and reappear; the usual fix is a cable or a fixed band."
+    ],
+    "advice": [
+      "This receiver has an Ethernet port. A cable to the router (or to a mesh satellite's Ethernet port) is the most reliable option.",
+      "In the receiver's Setup menu, set Network > Network Control to 'Always On', otherwise it disappears from AirPlay whenever it is switched off.",
+      "If the receiver won't join or keeps dropping, set the router's security to WPA2 (AES) only, or set its 'Protected Management Frames' option to off/optional.",
+      "Keep the firmware current through the receiver's Setup > General > Firmware menu; if it lost the network right after an update, Denon's support site has a restore procedure."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://manuals.denon.com/AVRX1400H/NA/EN/GFNFSYbsjxinov.php",
+      "https://manuals.denon.com/AVRX1700H/NA/EN/GFNFSYbsjxinov.php",
+      "https://manuals.denon.com/AVRX1800H/EU/en/DRDZSYktaujdyp.php",
+      "https://manuals.denon.com/avrx1700h/eu/en/OBAOSYixgozmlg.php",
+      "https://www.pooraudiophile.com/2018/09/denon-marantz-heos-airplay2-compatibility-list.html",
+      "https://appleinsider.com/articles/18/08/09/denon-and-marantz-roll-out-airplay-2-support-for-select-av-receivers",
+      "https://hifi.de/news/denon-av-receiver-firmware-upgrade-verursacht-probleme-mit-netzwerkanbindung-32056",
+      "https://community.eero.com/t/q5pzwa/denon-receiver-connectivity-issues",
+      "https://www.wireshark.org/download/automated/data/manuf"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for every Denon AVR-X with HEOS Built-in and AirPlay 2. Siblings: X1400H/X2400H/X3400H/X4400H/X6400H (2017, AirPlay 2 by 2018 firmware), X1500H…X8500H (2018), X1600H… (2019), X1700H… (2020, Wi-Fi 5, WPA3-SAE in the manual), X1800H/X2800H/X3800H (2022+). AVR-X6300H (2016) also received AirPlay 2. Marantz's HEOS-generation receivers (SR5012/NR1608 and later, AV7703/AV7704/AV8805) share the platform and firmware. Predecessor: denon-avr-x-airplay1. 5 GHz channel list and DFS support are not published for these models (the AVR-X1300W, the last pre-HEOS model, excluded DFS), so dfsChannels is left unknown. 94:4F:4C is Sound United's OUI (Denon/Marantz parent from 2017). Never verified on hardware."
+}

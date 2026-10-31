@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "onkyo-pioneer-airplay1",
+  "displayName": "Onkyo / Pioneer network receivers (AirPlay 1 era)",
+  "manufacturer": "Onkyo / Pioneer",
+  "model": "Pioneer VSX/SC/Elite AVRs 2010–2016 and Onkyo TX-NR/TX-RZ 2015–2016 (e.g. TX-NR545/646/656, VSX-1021…1131)",
+  "firstRelease": 2010,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "VSX",
+      "SC-LX",
+      "TX-NR"
+    ],
+    "macOUI": [
+      "00:E0:36",
+      "74:5E:1C",
+      "94:B2:CC",
+      "E0:6D:18",
+      "00:09:B0",
+      "6C:72:4A"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "AirPlay 1 receiver (RAOP). Buffer not measured for this family.",
+      "quirks": [
+        "Pioneer was an early AirPlay licensee (2010 SC-LX/VSX models onward). Onkyo added AirPlay only with its 2015 line (TX-NR646 and siblings); 2012–2014 Onkyo receivers such as the TX-NR616/626/636 have no AirPlay (only via the optional DS-A5 dock).",
+        "Not upgraded to AirPlay 2: the April 2019 Onkyo/Pioneer AirPlay 2 firmware covered 2016-and-later premium models (TX-RZ, TX-NR686/787, VSX-LX103/303/503, SC-LX701/801/901, VSX-933 …).",
+        "Owners report a Pioneer receiver that stops presenting itself as an AirPlay device after about a week on the network until it is power-cycled at the wall.",
+        "Onkyo's parent went bankrupt in 2022; the brands now belong to Premium Audio Company and firmware support for these older models has effectively ended."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g/n on Onkyo 2013–2016; dual-band 2.4/5 GHz on Pioneer's 2016 VSX-x31 models; many Pioneer models have no built-in Wi-Fi",
+    "channelWidthsMHz": [],
+    "dfsChannels": null,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "Setup > Network > Network status on the on-screen display.",
+    "knownIssues": [
+      "Many Pioneer AirPlay receivers before 2015 (e.g. VSX-1021/1121, VSX-1124) have no built-in Wi-Fi: Ethernet, or Pioneer's AS-WL300 Wi-Fi bridge sold separately.",
+      "'Network Standby' is Off by default: with it off the receiver disappears from AirPlay when switched off. Turning it on raises standby power (Onkyo uses a 'Hybrid Standby' to limit it).",
+      "Pioneer owners report the receiver dropping off mesh networks (e.g. Orbi) and losing AirPlay until power-cycled.",
+      "A December 2013 Onkyo firmware improved network connectivity 'with certain routers' — older firmware can fail on newer routers."
+    ],
+    "advice": [
+      "These receivers have an Ethernet port. A cable to the router is the most reliable option and the only built-in option on many Pioneer models.",
+      "In Setup > Network, turn 'Network Standby' on so AirPlay can find the receiver while it's switched off.",
+      "If it vanishes from AirPlay after days of working, unplug it at the wall for a minute.",
+      "On Wi-Fi, assume 2.4 GHz only (2016 Pioneer VSX-x31 models also do 5 GHz). If your router combines both bands under one name and the receiver drops out, give 2.4 GHz its own name and join the receiver to that.",
+      "Use WPA2 (AES) security for the network it joins."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://www.whathifi.com/onkyo/tx-nr626/review",
+      "https://www.trustedreviews.com/reviews/onkyo-tx-nr626",
+      "https://www.soundandvision.com/node/112526",
+      "https://www.son-video.com/article/amplis-home-cinema/onkyo/tx-nr646-noir?page=7",
+      "https://www.zkelectronics.com/receiverspecs/onkyo-tx-nr636/usa",
+      "https://www.manualslib.com/manual/705811/Onkyo-Tx-Nr636.html",
+      "https://manualshive.com/en/manual/onkyo/tx-nr656/1637632?page=89",
+      "https://www.retailspecs.com/files/pdf/attachment/52651/Sheet.pdf",
+      "https://manuals.online/pioneer/av-receiver/vsx-1124-k/user-manual/1dfhz",
+      "https://soundandvision.com/node/113905",
+      "https://www.soundandvision.com/content/onkyo-and-pioneer-receivers-get-airplay-2-update",
+      "https://forums.whathifi.com/threads/pioneer-sc-lx86-and-airplay.82041/latest",
+      "https://community.homey.app/t/app-pro-onkyo-receiver/30554?page=3",
+      "https://community.netgear.com/discussions/Orbi/pioneer-elite-receiver-drops-network-connection-from-orbi/1957809/replies/1957980",
+      "https://www.areadvd.de/news/onkyo-neue-firmware-fur-av-receiver-tx-nr515-tx-nr616/",
+      "https://www.wireshark.org/download/automated/data/manuf"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for both brands' AirPlay 1 receivers (Onkyo and Pioneer shared a platform from 2015 after Onkyo bought Pioneer's AV business). Siblings: Pioneer VSX-1021/1121 (2011), VSX-1122/1123/1124 (2012–2014, Wi-Fi via AS-WL300), VSX-1130/1131 (2015–2016, built-in Wi-Fi; 1131 dual-band), SC-LX/Elite models; Onkyo TX-NR545/646/747/848 (2015) and TX-NR555/656/757 (2016). Onkyo 2013–2014 (TX-NR626/636) have 2.4 GHz Wi-Fi but no AirPlay and are out of scope. 5 GHz on Onkyo 2015–2016 models was not confirmed; DFS unknown. Pioneer Elite/SC 'premium' 2016 models that later got AirPlay 2 belong in a separate profile. Never verified on hardware."
+}

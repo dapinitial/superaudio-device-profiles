@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "libratone-live",
+  "displayName": "Libratone Live",
+  "manufacturer": "Libratone",
+  "model": "Live",
+  "firstRelease": 2011,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "Libratone Live"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "AirPlay 1 receiver with Libratone PlayDirect (speaker-hosted network for router-less AirPlay). In PlayDirect mode it is not on your home network.",
+        "Libratone said it was the first to use Wi-Fi WMM quality-of-service for AirPlay, so the router should leave WMM enabled (it is on by default on most routers).",
+        "A 2012 Libratone app update improved Wi-Fi sensitivity for AirPlay and added a signal-strength readout for placing the speaker."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g",
+    "dfsChannels": false,
+    "wpa3": null,
+    "ethernet": false,
+    "meshRadio": null,
+    "diagnostics": "Libratone app (2012 v2.00+) shows the speaker's Wi-Fi signal strength.",
+    "knownIssues": [
+      "Libratone support (Live / Lounge): the router must support 802.11g on 2.4 GHz with it enabled; 5 GHz is not supported.",
+      "Libratone recommends WPA2 (AES) and advises against WEP.",
+      "Turning WMM (Wi-Fi Multimedia) off on the router removes the priority Libratone relies on for smooth AirPlay."
+    ],
+    "advice": [
+      "This speaker can only use 2.4 GHz Wi-Fi. If your router puts 2.4 GHz and 5 GHz under one network name (often called Smart Connect or band steering) and the speaker drops out or won't join, give the 2.4 GHz band its own name and connect the speaker to that.",
+      "Make sure 802.11g is switched on for your router's 2.4 GHz band (some routers default to 'n only').",
+      "Use WPA2 (AES) security and leave the router's WMM / multimedia setting on.",
+      "Use the Libratone app's signal-strength readout to find a spot with a strong signal."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://libratone.shop/pages/live-lounge-trouble-shooting-en",
+      "https://hexus.net/ce/items/audio-visual/41625-new-libratone-app-adds-features-functionality-live-lounge-airplay-speakers/",
+      "https://www.whathifi.com/review/live"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. 2011 AirPlay speaker (US launch Nov 2011, $699), sibling of the larger Libratone Lounge, which shares the same support page and network rules."
+}

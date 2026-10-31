@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "bowers-wilkins-zeppelin-air",
+  "displayName": "Bowers & Wilkins Zeppelin Air",
+  "manufacturer": "Bowers & Wilkins",
+  "model": "Zeppelin Air (AirPlay, 2011; Lightning revision 2013)",
+  "firstRelease": 2011,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "Zeppelin Air",
+      "ZeppelinAir"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "RTP timestamp-based; expected to match the A5/A7 (Audio-Latency 4096 samples, ~93 ms) — not measured on this model.",
+      "quirks": [
+        "Same AirPlay 1 receiver generation as the A5/A7 (2010–2013 B&W AirPlay platform, set up with the B&W AirPlay Setup app or a browser over Ethernet). Expect the A5 quirks: compressed ALAC only, sync packets from the advertised control port, per-session DACP-ID / Client-Instance.",
+        "AirPlay 1 only. B&W confirmed in 2017 that its existing AirPlay speakers would not get AirPlay 2.",
+        "In 2018 owners reported iTunes 12.7.4 refusing the Zeppelin Air as 'no longer compatible' until a B&W firmware update; check firmware if Apple's own senders refuse it."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g (2.4 GHz only)",
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Can't join 5 GHz networks: a reviewer had to split a dual-band network into separate 2.4 GHz and 5 GHz names to keep using AirPlay with it.",
+      "Owners report AirPlay cutting out every minute or so; one fixed it with a newer dual-band 802.11b/g/n router.",
+      "Predates WPA3; no firmware adds it."
+    ],
+    "advice": [
+      "This speaker only uses 2.4 GHz Wi-Fi. If your router gives 2.4 GHz and 5 GHz the same network name (often called Smart Connect or band steering) and the speaker drops out or vanishes, give the 2.4 GHz band its own name and join the speaker to that one.",
+      "If the sound breaks up in bursts, the 2.4 GHz air is probably crowded: in the router, pick channel 1, 6 or 11 (whichever neighbours use least) and set the 2.4 GHz channel width to 20 MHz instead of 40 MHz or Auto.",
+      "It was made before WPA3 security existed, so it can't join a WPA3-only network. Use WPA2, or WPA2/WPA3 mixed mode, for the network it is on.",
+      "If an Ethernet cable can reach it, plug it into the router: a wired speaker never drops because of Wi-Fi. The Zeppelin Air has an Ethernet socket on the back (official spec sheet)."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://www.bowerswilkins.com/sites/default/files/2019-01/Zeppelin_Air_Specifications.pdf",
+      "https://www.appgefahren.de/test-zeppelin-wireless-bowers-wilkins-159120.html",
+      "https://www.engadget.com/2011-05-05-bowers-and-wilkins-zeppelin-air-review.html",
+      "https://discussions.apple.com/thread/4212060",
+      "https://discussions.apple.com/thread/8353052",
+      "https://www.whathifi.com/news/bw-confirms-airplay-2-wont-be-coming-to-its-existing-wireless-speakers"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "AirPlay-era Zeppelin (CES 2011, shipped March 2011; 30-pin dock, later a Lightning-dock revision in 2013). Official spec sheet lists 'Network (RJ45 Ethernet or Wi-Fi)'. Wi-Fi standard is from reviews (802.11g); the 2.4 GHz-only finding is a reviewer's experience, not a spec-sheet line. Not verified on hardware by SuperAudio."
+}

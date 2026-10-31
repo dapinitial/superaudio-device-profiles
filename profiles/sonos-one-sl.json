@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "sonos-one-sl",
+  "displayName": "Sonos One SL",
+  "manufacturer": "Sonos",
+  "model": "One SL",
+  "firstRelease": 2019,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_sonos._tcp",
+    "modelHints": [
+      "One SL",
+      "S38"
+    ],
+    "macOUI": [
+      "00:0E:58",
+      "94:9F:3E"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "sonos",
+      "codec": {
+        "format": "aac-lc",
+        "sampleRate": 44100,
+        "channels": 2,
+        "container": "adts",
+        "compressed": true
+      },
+      "buffer": "Renderer buffer, variable session-to-session, not exposed via UPnP (see Playbar gen 1 profile).",
+      "transport": {
+        "scheme": "x-rincon-mp3radio",
+        "metadataRequired": false,
+        "metadataNote": "Empty metadata; DIDL-Lite returns UPnP error 714 on Playbar gen 1 (assumed same)."
+      },
+      "quirks": [
+        "airplay-capable: yes. Spacelab Audio prefers to drive an AirPlay-capable Sonos over AirPlay 1 (legacy RAOP, plaintext POST /auth-setup first) as the anchor and group older Sonos under it over UPnP so SonosNet relays the same stream (verified on One SL; unverified on this model). The UPnP/HTTP sink below is the fallback.",
+        "x-rincon-mp3radio:// URI with empty metadata; start the audio pump before SetAVTransportURI (same as Playbar gen 1).",
+        "Grouped Sonos must be fed via the group coordinator only, or members drift."
+      ],
+      "volumeScale": {
+        "type": "percent",
+        "min": 0,
+        "max": 100,
+        "muted": null
+      },
+      "knownFirmware": []
+    },
+    "control": {
+      "volumeEventSource": "upnp-eventing",
+      "subscriptionEndpoint": "/MediaRenderer/RenderingControl/Event",
+      "powerEventSource": "none",
+      "irCodesLearned": false,
+      "fallbackStrategy": "Poll RenderingControl::GetVolume on demand."
+    }
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11b/g (2.4 GHz) + 802.11n/a (5 GHz, S2 only)",
+    "dfsChannels": null,
+    "wpa3": true,
+    "ethernet": true,
+    "meshRadio": "SonosNet",
+    "diagnostics": "http://<ip>:1400/support/review (undocumented; its Network Matrix shows SonosNet signal/noise per speaker, but later S2 firmware removed much of it and it is empty on Wi-Fi-only systems). The Sonos app's About My System shows WM:0 = on SonosNet, WM:1 = on home Wi-Fi.",
+    "knownIssues": [
+      "On the S1 app every Sonos product is limited to 2.4 GHz 802.11b/g with WPA/WPA2; 5 GHz and WPA3 need S2.",
+      "Band steering / Smart Connect (one name for both bands): owners report Sonos dropping or jumping bands; separate 2.4 and 5 GHz network names is the common fix (community).",
+      "When any Sonos is wired to the router it creates SonosNet (its own 2.4 GHz mesh on channel 1, 6 or 11) and wireless Sonos join it instead of home Wi-Fi; SonosNet on the same or adjacent channel as the router's 2.4 GHz causes dropouts.",
+      "5 GHz DFS channels (52-144) are not documented by Sonos; owners report some Sonos failing to join on DFS channels and others failing on 149-165. Router-specific (community).",
+      "Mesh Wi-Fi: reports are mixed; Sonos sometimes struggles when a mesh roams it between nodes or uses band steering (community)."
+    ],
+    "advice": [
+      "This speaker can use 5 GHz Wi-Fi (usually less crowded) if your Sonos system uses the S2 app. If it won't see your 5 GHz network, try a 5 GHz channel outside 52-144 (those are radar-shared 'DFS' channels).",
+      "If any Sonos is plugged into your router by cable, your Sonos use their own wireless link (SonosNet) instead of your Wi-Fi. In the Sonos app's network settings, put SonosNet on a different channel (1, 6 or 11) from your router's 2.4 GHz channel.",
+      "Plugging this speaker into your router with an Ethernet cable is the most reliable fix for dropouts."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://support.sonos.com/en-us/article/supported-wifi-modes-and-security-standards-for-sonos-products",
+      "https://support.sonos.com/en-us/article/choose-between-a-wireless-and-wired-sonos-setup",
+      "https://support.sonos.com/en/article/sonos-s2-compatibility",
+      "https://support.sonos.com/article/stream-airplay-audio-to-sonos",
+      "https://support.sonos.com/en-us/article/change-your-sonos-system-s-wireless-channel",
+      "https://en.community.sonos.com/components-and-architectural-228996/q-network-matrix-and-phy-errors-in-web-interface-is-it-deprecated-for-older-devices-as-well-6898507",
+      "https://en.community.sonos.com/home-theater-228993/how-to-determine-if-my-sonos-system-is-using-the-sonos-mesh-network-and-not-home-wifi-6491248",
+      "https://community.zyxel.com/en/discussion/comment/77773",
+      "https://community.tp-link.com/us/home/forum/topic/213140",
+      "https://en.community.sonos.com/advanced-setups-229000/sonos-and-the-fcc-6796981"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "Microphone-free One (2019; model S22, later revision S38). S2 only. AirPlay 2 native (airplay-capable: yes) — Spacelab Audio's verified AirPlay anchor: it plays AirPlay 1 over legacy RAOP after a plaintext POST /auth-setup, and Playbar gen 1 grouped under it stays in sync over SonosNet. One Ethernet port. 5 GHz 802.11n/a under S2. WPA3 supported."
+}

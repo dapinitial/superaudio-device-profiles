@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "bowers-wilkins-z2",
+  "displayName": "Bowers & Wilkins Z2",
+  "manufacturer": "Bowers & Wilkins",
+  "model": "Z2",
+  "firstRelease": 2013,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "Z2"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "RTP timestamp-based; expected to match the A5/A7 (~93 ms) — not measured on this model.",
+      "quirks": [
+        "Same 2010–2013 B&W AirPlay 1 platform as the A5/A7/Zeppelin Air; expect the A5 quirks.",
+        "AirPlay 1 only; no Bluetooth. Lightning dock."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": null,
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Band is inferred from its A5/A7/Zeppelin Air siblings (2.4 GHz only); no source states it for the Z2.",
+      "Predates WPA3."
+    ],
+    "advice": [
+      "This speaker only uses 2.4 GHz Wi-Fi. If your router gives 2.4 GHz and 5 GHz the same network name (often called Smart Connect or band steering) and the speaker drops out or vanishes, give the 2.4 GHz band its own name and join the speaker to that one.",
+      "If the sound breaks up in bursts, the 2.4 GHz air is probably crowded: in the router, pick channel 1, 6 or 11 (whichever neighbours use least) and set the 2.4 GHz channel width to 20 MHz instead of 40 MHz or Auto.",
+      "It was made before WPA3 security existed, so it can't join a WPA3-only network. Use WPA2, or WPA2/WPA3 mixed mode, for the network it is on.",
+      "If an Ethernet cable can reach it, plug it into the router: a wired speaker never drops because of Wi-Fi. Reviews note an Ethernet socket on the back of the Z2."
+    ],
+    "confidence": "inferred",
+    "sources": [
+      "https://www.macworld.com/article/2035806/review-bandws-z2-is-an-impressive-airplay-speaker-and-iphone-dock.html",
+      "https://digitaltrends.com/ipod-dock-reviews/bowers-wilkins-z2-review",
+      "https://audioholics.com/soundbar-and-satellite-speaker-reviews/bowers-wilkins-z2-review",
+      "https://techcrunch.com/2013/04/21/review-the-bowers-wilkins-z2-airplay-speaker-is-bowm-chicka-wow-wow/"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "Compact 2013 AirPlay dock (Lightning), 2x 20 W. Ethernet port per reviews; Wi-Fi band and standard not found in any source and inferred from siblings. Not verified on hardware by SuperAudio."
+}

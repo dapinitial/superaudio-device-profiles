@@ -8,8 +8,13 @@
   "lastFirmware": null,
   "match": {
     "bonjourServiceType": "_sonos._tcp",
-    "modelHints": ["Sonos", "PLAYBAR", "ZP120"],
-    "macOUI": ["00:0E:58", "94:9F:3E"]
+    "modelHints": [
+      "PLAYBAR"
+    ],
+    "macOUI": [
+      "00:0E:58",
+      "94:9F:3E"
+    ]
   },
   "roles": {
     "sink": {
@@ -51,7 +56,49 @@
       "fallbackStrategy": "Poll RenderingControl::GetVolume on demand; Sonos doesn't have a 'powered off' state via UPnP (it's always-on standby until commanded)."
     }
   },
-  "verifiedBy": ["David Puerto"],
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g (2.4 GHz)",
+    "channelWidthsMHz": [
+      20
+    ],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": "SonosNet",
+    "diagnostics": "http://<ip>:1400/support/review (undocumented; its Network Matrix shows SonosNet signal/noise per speaker, but later S2 firmware removed much of it and it is empty on Wi-Fi-only systems). The Sonos app's About My System shows WM:0 = on SonosNet, WM:1 = on home Wi-Fi.",
+    "knownIssues": [
+      "As a home-theater primary its 5 GHz radio is reserved for its own surrounds/sub, so it joins home Wi-Fi on 2.4 GHz only (or SonosNet / Ethernet).",
+      "Band steering / Smart Connect (one name for both bands): owners report Sonos dropping or jumping bands; separate 2.4 and 5 GHz network names is the common fix (community).",
+      "When any Sonos is wired to the router it creates SonosNet (its own 2.4 GHz mesh on channel 1, 6 or 11) and wireless Sonos join it instead of home Wi-Fi; SonosNet on the same or adjacent channel as the router's 2.4 GHz causes dropouts.",
+      "Not on Sonos's WPA3 list: a WPA3-only network will not work; use WPA2 or WPA2/WPA3 mixed (transition) mode.",
+      "S2-compatible but stays 2.4 GHz 802.11b/g on S2 as well (not in any 5 GHz row of Sonos's modes table)."
+    ],
+    "advice": [
+      "As a TV soundbar it keeps its 5 GHz radio for its own rear speakers and sub, so it joins your home Wi-Fi on 2.4 GHz only.",
+      "Set your router's 2.4 GHz channel to 1, 6 or 11 and its width to 20 MHz (40 MHz on 2.4 GHz crowds everything else out).",
+      "If any Sonos is plugged into your router by cable, your Sonos use their own wireless link (SonosNet) instead of your Wi-Fi. In the Sonos app's network settings, put SonosNet on a different channel (1, 6 or 11) from your router's 2.4 GHz channel.",
+      "Plugging this speaker into your router with an Ethernet cable is the most reliable fix for dropouts."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://support.sonos.com/en-us/article/supported-wifi-modes-and-security-standards-for-sonos-products",
+      "https://support.sonos.com/en-us/article/choose-between-a-wireless-and-wired-sonos-setup",
+      "https://support.sonos.com/en/article/sonos-s2-compatibility",
+      "https://support.sonos.com/article/stream-airplay-audio-to-sonos",
+      "https://support.sonos.com/en-us/article/change-your-sonos-system-s-wireless-channel",
+      "https://en.community.sonos.com/home-theater-228993/5ghz-on-sonos-s2-6874578",
+      "https://en.community.sonos.com/components-and-architectural-228996/q-network-matrix-and-phy-errors-in-web-interface-is-it-deprecated-for-older-devices-as-well-6898507",
+      "https://en.community.sonos.com/home-theater-228993/how-to-determine-if-my-sonos-system-is-using-the-sonos-mesh-network-and-not-home-wifi-6491248",
+      "https://community.tp-link.com/us/home/forum/topic/213140"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [
+    "David Puerto"
+  ],
   "verifiedDate": "2026-05-15",
   "contributedDate": "2026-05-18",
   "notes": "Original Playbar without AirPlay 2 support. Lives behind the 'older Sonos hardware that the modern ecosystem forgot' use case — exactly the kind of device SuperAudio exists for. M4 audible-test passing device. Documented inter-session buffer variance is the reason the chirp-based mic calibration matters for cross-protocol sync. Since 2026-10-22 the chirp is the fallback: with any AirPlay-capable Sonos on the LAN, SuperAudio feeds that one over AirPlay 1 and groups the Playbar under it (SonosNet relay), which needs no calibration at all."

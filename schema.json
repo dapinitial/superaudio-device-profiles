@@ -4,7 +4,15 @@
   "title": "SuperAudio Device Profile",
   "description": "Schema v1 — describes how to talk to one audio device model (sink role) and how to observe its state (control role). MIT-licensed pure data, no executable content.",
   "type": "object",
-  "required": ["schemaVersion", "id", "displayName", "manufacturer", "model", "match", "roles"],
+  "required": [
+    "schemaVersion",
+    "id",
+    "displayName",
+    "manufacturer",
+    "model",
+    "match",
+    "roles"
+  ],
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
@@ -30,11 +38,17 @@
       "description": "Model designation. e.g., 'A5', 'Playbar (gen 1)'."
     },
     "firstRelease": {
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "description": "Year the device first shipped, if known. Helps prioritise legacy-device profiles."
     },
     "lastFirmware": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Most recent firmware version this profile has been verified against, if known."
     },
     "match": {
@@ -48,12 +62,17 @@
         },
         "modelHints": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Substrings to look for in the device's mDNS TXT record or HTTP description. e.g., ['B&W', 'BW-A5']. Case-insensitive substring match."
         },
         "macOUI": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^[0-9A-Fa-f]{2}:[0-9A-Fa-f]{2}:[0-9A-Fa-f]{2}$" },
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{2}:[0-9A-Fa-f]{2}:[0-9A-Fa-f]{2}$"
+          },
           "description": "Optional list of MAC OUI prefixes for the manufacturer. Tiebreaker only — never the primary match because some devices share OUIs across product lines."
         }
       }
@@ -64,22 +83,52 @@
       "additionalProperties": false,
       "properties": {
         "sink": {
-          "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/sinkRole" }],
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sinkRole"
+            }
+          ],
           "description": "How to send audio TO this device. Null if the device is control-only (e.g., a soundbar paired with an Audio Bridge)."
         },
         "control": {
-          "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/controlRole" }],
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/controlRole"
+            }
+          ],
           "description": "How to observe volume/power/state events FROM this device. Null if the device is sink-only or doesn't expose events."
         }
       }
     },
+    "network": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/network"
+        }
+      ],
+      "description": "How this device joins the home network — what the SuperAudio house check uses to give plain-language Wi-Fi advice (which band a speaker can use, channel width, DFS, Ethernet). Optional, additive (2026-10-28)."
+    },
     "verifiedBy": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "Names or GitHub handles of contributors who verified this profile on real hardware. Empty array if seeded from public references only."
     },
     "verifiedDate": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date",
       "description": "ISO 8601 date of last hardware verification, or null if never verified on physical hardware."
     },
@@ -96,36 +145,97 @@
   "$defs": {
     "sinkRole": {
       "type": "object",
-      "required": ["protocol", "codec"],
+      "required": [
+        "protocol",
+        "codec"
+      ],
       "additionalProperties": false,
       "properties": {
         "protocol": {
           "type": "string",
-          "enum": ["airplay1", "airplay2", "sonos", "chromecast", "bluetooth", "snapcast", "dlna"],
+          "enum": [
+            "airplay1",
+            "airplay2",
+            "sonos",
+            "chromecast",
+            "bluetooth",
+            "snapcast",
+            "dlna"
+          ],
           "description": "Protocol family used to send audio to this sink. Determines which SuperAudio module handles the session."
         },
         "codec": {
           "type": "object",
-          "required": ["format", "sampleRate", "channels"],
+          "required": [
+            "format",
+            "sampleRate",
+            "channels"
+          ],
           "additionalProperties": false,
           "properties": {
             "format": {
               "type": "string",
-              "enum": ["alac", "aac-lc", "aac-elc", "mp3", "pcm", "opus", "flac"]
+              "enum": [
+                "alac",
+                "aac-lc",
+                "aac-elc",
+                "mp3",
+                "pcm",
+                "opus",
+                "flac"
+              ]
             },
-            "sampleRate": { "type": "integer", "enum": [22050, 32000, 44100, 48000, 88200, 96000, 192000] },
-            "bitDepth": { "type": "integer", "enum": [16, 24, 32] },
-            "channels": { "type": "integer", "minimum": 1, "maximum": 8 },
-            "compressed": { "type": "boolean", "description": "False = raw PCM in container. True = compressed codec. Important for ALAC where escape=1 (verbatim) vs compressed behaves differently across receivers." },
-            "container": { "type": "string", "description": "If applicable: 'adts' for AAC over HTTP, 'm4a' for AAC in MP4 fragment, etc." }
+            "sampleRate": {
+              "type": "integer",
+              "enum": [
+                22050,
+                32000,
+                44100,
+                48000,
+                88200,
+                96000,
+                192000
+              ]
+            },
+            "bitDepth": {
+              "type": "integer",
+              "enum": [
+                16,
+                24,
+                32
+              ]
+            },
+            "channels": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "compressed": {
+              "type": "boolean",
+              "description": "False = raw PCM in container. True = compressed codec. Important for ALAC where escape=1 (verbatim) vs compressed behaves differently across receivers."
+            },
+            "container": {
+              "type": "string",
+              "description": "If applicable: 'adts' for AAC over HTTP, 'm4a' for AAC in MP4 fragment, etc."
+            }
           }
         },
         "encryption": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "et": { "type": "integer", "enum": [0, 1], "description": "AirPlay 1 encryption type: 0 = unencrypted, 1 = RSA-OAEP-SHA1 with Apple AirPort Express public key. Some receivers require et=1 even though et=0 is sufficient on others." },
-            "fallback": { "type": "string", "description": "If primary encryption fails, what to try next. e.g., 'et=1' if et=0 fails." }
+            "et": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ],
+              "description": "AirPlay 1 encryption type: 0 = unencrypted, 1 = RSA-OAEP-SHA1 with Apple AirPort Express public key. Some receivers require et=1 even though et=0 is sufficient on others."
+            },
+            "fallback": {
+              "type": "string",
+              "description": "If primary encryption fails, what to try next. e.g., 'et=1' if et=0 fails."
+            }
           }
         },
         "audioLatencyMs": {
@@ -142,29 +252,56 @@
           "additionalProperties": false,
           "description": "Protocol-specific transport hints (e.g., Sonos's URI scheme requirements).",
           "properties": {
-            "scheme": { "type": "string" },
-            "metadataRequired": { "type": "boolean" },
-            "metadataNote": { "type": "string" }
+            "scheme": {
+              "type": "string"
+            },
+            "metadataRequired": {
+              "type": "boolean"
+            },
+            "metadataNote": {
+              "type": "string"
+            }
           }
         },
         "quirks": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Free-text list of known firmware quirks. The most valuable field for downstream consumers debugging a 'why does this device behave weirdly' issue."
         },
         "volumeScale": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "type": { "type": "string", "enum": ["dB", "percent", "raw"] },
-            "min": { "type": "number" },
-            "max": { "type": "number" },
-            "muted": { "type": ["number", "null"], "description": "Special value indicating muted (e.g., -144 for AirPlay 1 dB scale)." }
+            "type": {
+              "type": "string",
+              "enum": [
+                "dB",
+                "percent",
+                "raw"
+              ]
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "muted": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Special value indicating muted (e.g., -144 for AirPlay 1 dB scale)."
+            }
           }
         },
         "knownFirmware": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Firmware versions this profile has been observed working with, if known."
         }
       }
@@ -176,7 +313,14 @@
       "properties": {
         "volumeEventSource": {
           "type": "string",
-          "enum": ["upnp-eventing", "homekit", "smartthings", "cec-hdmi", "ir-learned", "none"]
+          "enum": [
+            "upnp-eventing",
+            "homekit",
+            "smartthings",
+            "cec-hdmi",
+            "ir-learned",
+            "none"
+          ]
         },
         "subscriptionEndpoint": {
           "type": "string",
@@ -184,7 +328,15 @@
         },
         "powerEventSource": {
           "type": "string",
-          "enum": ["upnp-eventing", "homekit", "smartthings", "cec-hdmi", "ir-learned", "polling", "none"]
+          "enum": [
+            "upnp-eventing",
+            "homekit",
+            "smartthings",
+            "cec-hdmi",
+            "ir-learned",
+            "polling",
+            "none"
+          ]
         },
         "irCodesLearned": {
           "type": "boolean",
@@ -193,6 +345,120 @@
         "fallbackStrategy": {
           "type": "string",
           "description": "Free-text description of what to do when no event path works. e.g., 'Poll volume every 5 sec via UPnP query'."
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wifiBands",
+        "confidence",
+        "sources",
+        "researchedDate"
+      ],
+      "properties": {
+        "wifiBands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "2.4GHz",
+              "5GHz",
+              "6GHz"
+            ]
+          },
+          "description": "Wi-Fi bands the device can join. Empty array = no Wi-Fi (Ethernet or mesh only)."
+        },
+        "wifiStandard": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Highest 802.11 generation, e.g. '802.11b/g/n', '802.11ac (Wi-Fi 5)'."
+        },
+        "channelWidthsMHz": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [
+              20,
+              40,
+              80,
+              160
+            ]
+          },
+          "description": "Channel widths the radio supports, if documented."
+        },
+        "dfsChannels": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Can join 5 GHz DFS channels (52–144). Null = unknown."
+        },
+        "wpa3": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Joins WPA3-only networks. Null = unknown."
+        },
+        "ethernet": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Has a wired Ethernet port."
+        },
+        "meshRadio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A vendor mesh it can use instead of home Wi-Fi, e.g. 'SonosNet'."
+        },
+        "diagnostics": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the device reports its own signal/noise, if anywhere, e.g. 'http://<ip>:1400/support/review'."
+        },
+        "knownIssues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Documented network problems: band steering / Smart Connect, WPA3 transition mode, 2.4 GHz congestion, hidden SSIDs, etc."
+        },
+        "advice": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Plain-language advice the house check can show a non-technical owner. One action per line."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "documented",
+            "community",
+            "inferred"
+          ],
+          "description": "verified = measured on our hardware; documented = manufacturer spec/support page; community = forums/reviews; inferred = from chipset or sibling models."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "URLs the facts came from."
+        },
+        "researchedDate": {
+          "type": "string",
+          "format": "date"
         }
       }
     }

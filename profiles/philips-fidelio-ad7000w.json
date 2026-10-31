@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "philips-fidelio-ad7000w",
+  "displayName": "Philips Fidelio SoundAvia (AD7000W)",
+  "manufacturer": "Philips",
+  "model": "Fidelio SoundAvia AD7000W",
+  "firstRelease": 2011,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "AD7000W",
+      "Fidelio"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "AirPlay 1 speaker (variants /10, /11, /12, /37). Siblings in the 2011–2012 Fidelio AirPlay line (e.g. DS8800W, DS9800W, DCW8010) appear to share the same Wi-Fi rules — DCW8010 is documented 802.11b/g; the others are inferred.",
+        "Setup via WPS push-button (WPS-PIN not supported) or 'Assisted Wi-Fi Setup', where the speaker hosts a temporary 'Philips Fidelio AirPlay' network. Several Philips speakers in assisted mode at once interfere with each other.",
+        "Philips manual: rename the AirPlay device without special characters or symbols.",
+        "Not to be confused with the Philips Fidelio DS8550, which is a Bluetooth dock (it shows in AirPlay menus only as a Bluetooth route)."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g",
+    "channelWidthsMHz": [
+      20
+    ],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": false,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Philips manual: 'This device is only compatible with Wi-Fi 802.11b/g certified routers' and 'does not support connection to routers with 802.11n only'.",
+      "Philips manual: SSID broadcast must be on — hidden networks are not supported.",
+      "Philips manual: the network name should be plain letters and numbers; special characters in the SSID cause setup failures.",
+      "Philips manual, for 'occasional breaking of AirPlay music streaming': move closer to the router, remove obstacles, avoid microwaves, and avoid a Wi-Fi channel overlapped by a nearby network."
+    ],
+    "advice": [
+      "This speaker can only use 2.4 GHz Wi-Fi. If your router puts 2.4 GHz and 5 GHz under one network name (often called Smart Connect or band steering) and the speaker drops out or won't join, give the 2.4 GHz band its own name and connect the speaker to that.",
+      "Make sure your router's 2.4 GHz band allows older 802.11b/g devices and that the network name is visible (not hidden).",
+      "Keep the network name to plain letters and numbers — symbols can stop this speaker connecting.",
+      "If music cuts out in bursts, the 2.4 GHz air may be crowded: set your router's 2.4 GHz channel to 1, 6 or 11 (whichever neighbours use least) and its channel width to 20 MHz.",
+      "Keep the speaker within good range of the router or a mesh point and away from microwaves and cordless-phone bases, which share the 2.4 GHz band."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://www.manualsdir.com/manuals/538802/philips-ad7000w-37.html?page=26",
+      "https://www.manualsdir.com/manuals/541029/philips-ad7000w-37.html?page=3",
+      "https://www.usa.philips.com/c-p/AD7000W_37/fidelio-soundavia-wireless-speaker",
+      "https://www.philips.co.uk/c-p/DCW8010_10/fidelio-fidelio-wireless-sound-system"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. Picked as the most common Philips AirPlay model; the Philips manual's troubleshooting section is unusually explicit about 802.11b/g-only, no hidden SSID and plain SSID characters."
+}

@@ -8,8 +8,19 @@
   "lastFirmware": null,
   "match": {
     "bonjourServiceType": "_raop._tcp",
-    "modelHints": ["AirPort", "Apple"],
-    "macOUI": ["00:1F:F3", "00:25:00", "00:26:08", "20:C9:D0", "28:E0:2C", "60:33:4B", "F8:1E:DF"]
+    "modelHints": [
+      "AirPort4",
+      "AirPort Express"
+    ],
+    "macOUI": [
+      "00:1F:F3",
+      "00:25:00",
+      "00:26:08",
+      "20:C9:D0",
+      "28:E0:2C",
+      "60:33:4B",
+      "F8:1E:DF"
+    ]
   },
   "roles": {
     "sink": {
@@ -38,9 +49,45 @@
         "max": 0.0,
         "muted": -144.0
       },
-      "knownFirmware": ["7.6.x", "7.7.x"]
+      "knownFirmware": [
+        "7.6.x",
+        "7.7.x"
+      ]
     },
     "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11a/b/g/n draft (Wi-Fi 4 draft) — one band at a time",
+    "dfsChannels": null,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "AirPort Utility (Mac/iOS) shows the base station's status and the network it has joined.",
+    "knownIssues": [
+      "The A1264 (2008) runs on 2.4 GHz OR 5 GHz, not both at once; as a client it uses whichever band it was set to join.",
+      "The original 2004 AirPort Express (A1084) is 802.11g only — 2.4 GHz only. Check the model number on the unit before giving band advice.",
+      "One 10/100 Ethernet port; wired is the steadiest way to feed AirPlay to it.",
+      "No WPA3 — firmware stopped at 7.6.x/7.7.x, long before WPA3 (inferred). A WPA3-only network will not accept it.",
+      "Never received the 2018 AirPlay 2 firmware (that was gen 2 only)."
+    ],
+    "advice": [
+      "If you can, connect this AirPort Express to your router or a mesh point with an Ethernet cable — it is the steadiest way to stream to it.",
+      "It cannot join a WPA3-only network. If your router is set to WPA3 only, switch it to the mixed 'WPA2/WPA3' setting.",
+      "On Wi-Fi it uses one band at a time. If your router puts 2.4 GHz and 5 GHz under one name and it drops out, give the bands separate names and join it to one with AirPort Utility.",
+      "If it is the very first AirPort Express (model A1084, 2004), it only works on 2.4 GHz."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://en.wikipedia.org/wiki/AirPort_Express",
+      "https://www.bhphotovideo.com/c/product/575836-DEMO/Apple_MB321LLA_AirPort_Express_Base_Station.html",
+      "https://sites.google.com/a/macshop.sg/mac-shop/mac-networking/airport-express",
+      "https://www.macrumors.com/2018/08/28/airport-express-firmware-airplay-2/"
+    ],
+    "researchedDate": "2026-10-28"
   },
   "verifiedBy": [],
   "verifiedDate": null,

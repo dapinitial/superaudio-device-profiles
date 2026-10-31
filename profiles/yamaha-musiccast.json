@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "yamaha-musiccast",
+  "displayName": "Yamaha MusicCast (receivers, speakers and soundbars, 2016+)",
+  "manufacturer": "Yamaha",
+  "model": "MusicCast family — RX-V x81/x83 (AirPlay 1), RX-V x85 and later, RX-A x80+, MusicCast 20/50, BAR 400, WXA-50/WXC-50 (AirPlay 2)",
+  "firstRelease": 2016,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "MusicCast",
+      "WX-",
+      "YAS-"
+    ],
+    "macOUI": [
+      "00:A0:DE",
+      "AC:44:F2",
+      "F4:D5:80"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "AirPlay receiver; buffer not measured. Profile uses AirPlay 1 because the 2016–2017 MusicCast generation is AirPlay 1 only and the AirPlay 2 models also advertise a legacy AirPlay service (untested with SuperAudio).",
+      "quirks": [
+        "2016–2017 MusicCast receivers (RX-V481/581/681/781, RX-V483/583/683) and the WX-030 are AirPlay 1 only — Yamaha's April 2019 AirPlay 2 update covered the RX-V x85 and RX-A x80 series, MusicCast 20/50, BAR 400, RX-S602, CX-A5200, XDA-QS5400 and later models.",
+        "AirPlay is not available inside MusicCast 'Link' (multi-room) playback — a MusicCast device that is relaying another room's audio drops out of AirPlay.",
+        "With Network Standby on, an AirPlay stream wakes the unit and switches it to the AirPlay input; with 'Eco Standby' (some speakers) the network is off and AirPlay cannot wake it.",
+        "If AirPlay 2 support matters to the caller, use protocol 'airplay2' for x85-and-later units."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11b/g/n 2.4 GHz only on 2016–2017 models (RX-V x81/x83); 802.11a/b/g/n/ac dual-band from RX-V485 (2018) on",
+    "channelWidthsMHz": [],
+    "dfsChannels": null,
+    "wpa3": null,
+    "ethernet": true,
+    "meshRadio": "MusicCast Network 'Extend' mode (a MusicCast device wired to the router relays Wi-Fi to the others)",
+    "diagnostics": "MusicCast CONTROLLER app > Settings > (device) > Network / Information; Setup > Network > Information on receivers.",
+    "knownIssues": [
+      "2016–2017 MusicCast receivers (x81/x83) are 2.4 GHz only (the RX-V485 is marketed as adding 5 GHz over the RX-V483); 2018+ models are dual-band.",
+      "'Network Standby' (Off / On / Auto) must be On or Auto for AirPlay and the MusicCast app to find the unit while it is off; in Auto with a wired connection the unit sleeps if the cable is unplugged.",
+      "Changing the router or Wi-Fi password means re-adding the device in the MusicCast CONTROLLER app, not just re-joining Wi-Fi.",
+      "Owners report MusicCast devices dropping from AirPlay / the Home app on mesh systems that don't pass Bonjour (multicast) well."
+    ],
+    "advice": [
+      "Receivers and most MusicCast speakers have an Ethernet port. Wiring one MusicCast device to the router also lets the others use Yamaha's 'Extend' mode through it.",
+      "Set Network Standby to 'On' (or 'Auto') so AirPlay can find and wake the device while it's off.",
+      "2016–2017 MusicCast receivers only use 2.4 GHz. If your router combines both bands under one name and the receiver drops out, give 2.4 GHz its own name and join the receiver to that.",
+      "Use WPA2 (AES) security for the network it joins; Yamaha's spec lists WPA2-PSK and mixed mode, not WPA3."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://manual.yamaha.com/av/18/rxv485/en-US/319118475.html",
+      "https://manualslib.mx/manual/583972/Yamaha-Rx-V485.html?page=28",
+      "https://www.easylounge.com/ampli-home-cinema/yamaha-musiccast-rx-v485-noir-65074",
+      "https://9to5mac.com/2019/04/15/yamaha-airplay-2-updates/",
+      "https://stereonet.com/news/yamaha-adds-airplay-2-and-more-to-home-audio-range",
+      "https://manualslib.com/manual/1248541/Yamaha-Wxad-10.html?page=13",
+      "https://www.manualslib.fr/manual/452412/Yamaha-Np-S303.html?page=43",
+      "https://www.manualsdir.com/manuals/849020/yamaha-isx-18.html?page=17",
+      "https://manual.yamaha.com/av/18/yas408/en-US/6144138379.html",
+      "https://au.yamaha.com/en/products/contents/audio_visual/musiccast/faq.html",
+      "https://discussions.apple.com/thread/250303926"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for the whole MusicCast family, which spans two AirPlay generations. Siblings: RX-V481/581/681/781 (2016) and RX-V483/583/683/783 (2017) — AirPlay 1, 2.4 GHz; RX-V485/585/685/785 (2018), RX-V4A/6A (2020) and RX-A x80/x A-series — AirPlay 2, dual-band; MusicCast 20/50, BAR 400, WXA-50/WXC-50, R-N303/R-N602 stereo receivers. wifiBands lists both bands because most current MusicCast units are dual-band; the house check should treat 2016–2017 receivers as 2.4 GHz only. DFS and WPA3 support are not published. Predecessor: yamaha-rx-v-airplay1. Never verified on hardware."
+}

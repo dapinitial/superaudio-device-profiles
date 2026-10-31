@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "libratone-zipp-original",
+  "displayName": "Libratone Zipp (original)",
+  "manufacturer": "Libratone",
+  "model": "Zipp (original, 2012)",
+  "firstRelease": 2012,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "Zipp",
+      "Libratone Zipp"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "AirPlay 1 receiver; also DLNA and Libratone's PlayDirect (the speaker makes its own Wi-Fi network so a phone can AirPlay to it with no router). In PlayDirect mode it is not on your home network, so SuperAudio cannot see it.",
+        "Battery speaker: Wi-Fi streaming roughly halves battery life versus wired use (Libratone quoted ~4 h wireless vs ~8 h), so a long session may end with the speaker going to sleep.",
+        "Not to be confused with the Zipp 2 / Zipp Mini 2 (2018), which are AirPlay 2 and have their own Wi-Fi spec."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g/n (2.4 GHz)",
+    "dfsChannels": false,
+    "wpa3": null,
+    "ethernet": false,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Libratone support: the router must have 802.11b/g on 2.4 GHz enabled; 5 GHz is not supported for AirPlay.",
+      "Libratone advises against WEP and TKIP; use WPA2 with AES.",
+      "Libratone warns that Wi-Fi range extenders can cause AirPlay connection problems and dropouts.",
+      "Some retailer listings claim dual-band Wi-Fi for 'Zipp' — that applies to the later Zipp 2, not this original model."
+    ],
+    "advice": [
+      "This speaker can only use 2.4 GHz Wi-Fi. If your router puts 2.4 GHz and 5 GHz under one network name (often called Smart Connect or band steering) and the speaker drops out or won't join, give the 2.4 GHz band its own name and connect the speaker to that.",
+      "Make sure your router has the older 802.11b/g modes switched on for 2.4 GHz — some routers turn them off for speed, and this speaker then can't connect.",
+      "Use WPA2 with AES security. Avoid WEP or TKIP, and avoid WPA3-only.",
+      "If the speaker drops out, connect it to the main router rather than a range extender."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://libratone.shop/pages/zipp-classic-troubleshoot-en",
+      "https://www.mactech.com/2012/09/28/libratone-introduces-portable-airplay-speaker/",
+      "https://www.trustedreviews.com/libratone-zipp-portable-airplay-speaker-review"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. The 2012 cylindrical battery Zipp with wool covers. Libratone's 'Zipp classic' troubleshooting page is the source for the 2.4 GHz-only rule; whether that page covers every original-Zipp firmware is not certain."
+}

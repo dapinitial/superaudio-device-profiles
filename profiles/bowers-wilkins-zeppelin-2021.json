@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "bowers-wilkins-zeppelin-2021",
+  "displayName": "Bowers & Wilkins Zeppelin (2021)",
+  "manufacturer": "Bowers & Wilkins",
+  "model": "Zeppelin (2021, FP41947 and colour variants)",
+  "firstRelease": 2021,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_airplay._tcp",
+    "modelHints": [
+      "Zeppelin"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay2",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "buffer": "AirPlay 2 buffered/realtime stream; receiver latency not documented.",
+      "quirks": [
+        "AirPlay 2 (plus Spotify Connect, Bluetooth 5.0 aptX Adaptive, Alexa in some regions). Shares the Formation-derived platform; B&W multi-room with Formation arrived by firmware in 2022.",
+        "Whether it also answers legacy AirPlay 1 (RAOP) senders is not documented — test before relying on it.",
+        "Succeeded in 2024 by the Zeppelin Pro Edition (same connections, USB-C service port only)."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": null,
+    "dfsChannels": null,
+    "wpa3": null,
+    "ethernet": false,
+    "meshRadio": "Bowers & Wilkins proprietary 5 GHz mesh (Formation-derived), speaker to speaker only",
+    "diagnostics": null,
+    "knownIssues": [
+      "Sources conflict on the home Wi-Fi band: a retailer listing and a Macworld review say 2.4 GHz only; a retailer listing for the 2024 Pro Edition says 2.4/5 GHz. Formation hardware it derives from uses 2.4 GHz to the router and 5 GHz between speakers.",
+      "No Ethernet socket (reviews: 'gone are the USB audio port, aux input, and ethernet port'); B&W documents a USB-C-to-Ethernet adaptor on the service port for the Pro Edition."
+    ],
+    "advice": [
+      "Treat this speaker as 2.4 GHz for your router. If it drops out where both bands share one name (Smart Connect / band steering), give 2.4 GHz its own name and join it there.",
+      "If the sound breaks up in bursts, pick a quieter 2.4 GHz channel (1, 6 or 11) and set the 2.4 GHz width to 20 MHz.",
+      "For a wired connection, a USB-C-to-Ethernet adaptor in the service port is the documented route on the Pro Edition; it may work on this model too."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://www.pcworld.com/article/579851/bowers-and-wilkins-zeppelin-review.html",
+      "https://www.coolblue.nl/en/product/895075/bowers-wilkins-zeppelin-black.html",
+      "https://www.macworld.com/article/2558041/bowers-wilkins-zeppelin-pro-edition.html",
+      "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_apac_shared/default/dwffffbf14/downloads/Zeppelin_Pro_Edition_User_Manual.pdf",
+      "https://hometheaterhifi.com/reviews/speaker/bookshelf/bowers-wilkins-formation-duo-wireless-speakers-review/",
+      "https://9to5mac.com/2021/10/13/bowers-wilkins-zeppelin-airplay-2/"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "Fourth-generation Zeppelin (October 2021), first B&W Zeppelin with AirPlay 2; set up with the Bowers & Wilkins Music (formerly Home) app over Bluetooth + Wi-Fi. The Zeppelin Pro Edition (2024) is a close sibling. Home Wi-Fi band is the least certain fact here. Not verified on hardware by SuperAudio."
+}

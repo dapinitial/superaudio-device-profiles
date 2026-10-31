@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "yamaha-rx-v-airplay1",
+  "displayName": "Yamaha RX-V (AirPlay 1 generation, 2011–2015)",
+  "manufacturer": "Yamaha",
+  "model": "RX-V671/871 (by firmware), RX-V473…773, RX-V475…775, RX-V477…777, RX-V479…779 and RX-A Aventage siblings",
+  "firstRelease": 2011,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "RX-V",
+      "RX-A"
+    ],
+    "macOUI": [
+      "00:A0:DE",
+      "AC:44:F2",
+      "F4:D5:80"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "AirPlay 1 receiver (RAOP). Buffer not measured for this family.",
+      "quirks": [
+        "AirPlay on the 2011 RX-V671/871 came by firmware update; 2012+ network models shipped with it.",
+        "With Network Standby on, an AirPlay stream powers the receiver on and switches its input to AirPlay.",
+        "Not upgraded to AirPlay 2: Yamaha's 2019 AirPlay 2 update covered the x85 MusicCast generation and later."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g (2014 models such as RX-V577); none built in on 2011–2013 models",
+    "channelWidthsMHz": [
+      20
+    ],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "Setup > Network > Information on the on-screen display (IP, connection type).",
+    "knownIssues": [
+      "2011–2013 models (RX-V473/573/673/773, RX-V475/575/675/775) have no built-in Wi-Fi: Ethernet, or Yamaha's YWA-10 USB-powered Wi-Fi bridge (discontinued, reviewed as flaky).",
+      "2014 models (RX-V577/677/777) have built-in Wi-Fi on 2.4 GHz, 802.11b/g only, plus a 'Wireless Direct' mode. 802.11b/g radios are slow and are pushed out first when the router or band steering favours newer devices.",
+      "'Network Standby' must be on for AirPlay or the Yamaha app to find the receiver while it is switched off; it costs about 2–3.5 W of standby power.",
+      "Owners report Yamaha receivers vanishing from the AirPlay list while the Yamaha app still sees them; fixes reported are a firmware update, a power cycle at the wall, or switching between Wi-Fi and Ethernet — a sign of multicast (Bonjour) filtering on the router or mesh."
+    ],
+    "advice": [
+      "This receiver has an Ethernet port. A cable to the router is the most reliable option, and the only built-in option on models before 2014.",
+      "In Setup > Network, turn 'Network Standby' on so AirPlay can find and wake the receiver.",
+      "On Wi-Fi it only uses 2.4 GHz with older 802.11b/g. If your router combines both bands under one name, or has a 'legacy rates off' / 'n-only' setting, give 2.4 GHz its own name and allow b/g devices on it.",
+      "If it vanishes from AirPlay but the Yamaha app still sees it, unplug it for a minute; if that keeps happening, check the router's multicast/IGMP settings or use a cable."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-v577/specs.html",
+      "https://sg.yamaha.com/files/download/brochure/3/332193/RXV577.pdf",
+      "https://sg.yamaha.com/files/download/brochure/4/332194/RXV677.pdf",
+      "https://sg.yamaha.com/files/download/brochure/5/329855/RXV475.pdf",
+      "https://usa.yamaha.com/products/audio_visual/accessories/ywa-10/index.html",
+      "https://www.testberichte.de/p/yamaha-hifi-tests/rx-v475-testbericht.html",
+      "https://discussions.apple.com/thread/250303926",
+      "https://9to5mac.com/2019/04/15/yamaha-airplay-2-updates/",
+      "https://www.wireshark.org/download/automated/data/manuf"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for Yamaha's pre-MusicCast AirPlay receivers. Siblings: RX-V671/871 (2011, AirPlay by firmware), RX-V473/573/673/773 (2012), RX-V475/575/675/775 (2013), RX-V477/577/677/777 (2014, built-in 2.4 GHz Wi-Fi from RX-V577 up), RX-V479/579/679/779 (2015); RX-A Aventage x10–x40 are siblings. The 802.11b/g spec is documented for the RX-V577; the 2015 x79 radio was not confirmed (assumed 2.4 GHz). channelWidthsMHz [20] follows from 802.11b/g. Successor: yamaha-musiccast. Never verified on hardware."
+}

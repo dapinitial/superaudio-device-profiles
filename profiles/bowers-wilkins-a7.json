@@ -8,8 +8,13 @@
   "lastFirmware": null,
   "match": {
     "bonjourServiceType": "_raop._tcp",
-    "modelHints": ["B&W", "BW-A7", "A7"],
-    "macOUI": []
+    "modelHints": [
+      "A7",
+      "BW-A7"
+    ],
+    "macOUI": [
+      "EC:66:D1"
+    ]
   },
   "roles": {
     "sink": {
@@ -42,7 +47,43 @@
     },
     "control": null
   },
-  "verifiedBy": ["David Puerto"],
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g/n (2.4 GHz only; sources disagree between 802.11b/g and 802.11n)",
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Owner observation (SuperAudio bench, 2026-10-28): the A7 joins 2.4 GHz only; on a router with Smart Connect (one name for both bands) it showed bursts of packet loss.",
+      "B&W tech support, quoted by an A7 owner whose speaker stopped appearing after a router change: 'If you are using a dual band router, make sure the 5Ghz and the 2.4Ghz network does not have the same name (SSID).'",
+      "Owners report an A7 that worked on one router failing to join a newer Netgear router; no documented fix.",
+      "Predates WPA3 (2012 hardware); no firmware adds it.",
+      "No signal or noise readout anywhere; the only web page is the setup page (http://169.254.1.1 when cabled directly to a computer in setup mode)."
+    ],
+    "advice": [
+      "This speaker only uses 2.4 GHz Wi-Fi. If your router gives 2.4 GHz and 5 GHz the same network name (often called Smart Connect or band steering) and the speaker drops out or vanishes, give the 2.4 GHz band its own name and join the speaker to that one.",
+      "If the sound breaks up in bursts, the 2.4 GHz air is probably crowded: in the router, pick channel 1, 6 or 11 (whichever neighbours use least) and set the 2.4 GHz channel width to 20 MHz instead of 40 MHz or Auto.",
+      "It was made before WPA3 security existed, so it can't join a WPA3-only network. Use WPA2, or WPA2/WPA3 mixed mode, for the network it is on.",
+      "If an Ethernet cable can reach it, plug it into the router: a wired speaker never drops because of Wi-Fi. The A7 has an Ethernet socket on the back."
+    ],
+    "confidence": "community",
+    "sources": [
+      "https://img.audiomania.ru/data/a7.pdf",
+      "https://expertreviews.com/?p=1402290",
+      "https://www.whathifi.com/bw/a7/specs",
+      "https://discussions.apple.com/thread/5773537?page=1",
+      "https://discussions.apple.com/thread/8636477",
+      "https://discussions.apple.com/thread/7042279"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [
+    "David Puerto"
+  ],
   "verifiedDate": "2026-05-14",
   "contributedDate": "2026-05-18",
   "notes": "Validated alongside the A5 — same protocol family, same wire format. The handshake-variance behavior under multi-receiver TCP contention motivated the M6 handshake barrier."

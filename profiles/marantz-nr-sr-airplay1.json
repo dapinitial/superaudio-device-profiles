@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "marantz-nr-sr-airplay1",
+  "displayName": "Marantz NR / SR network receivers (AirPlay 1 generation, 2011–2016)",
+  "manufacturer": "Marantz",
+  "model": "NR1403/NR1504/NR1604, NR1605/NR1606/NR1506, SR5007…SR7010 and siblings (pre-HEOS)",
+  "firstRelease": 2011,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "NR1604",
+      "NR1605",
+      "NR1606",
+      "SR5008",
+      "SR5009",
+      "SR6008",
+      "SR6009",
+      "SR7008",
+      "SR7009",
+      "Marantz NR",
+      "Marantz SR"
+    ],
+    "macOUI": [
+      "00:05:CD",
+      "00:06:78",
+      "8C:A9:6F"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "AirPlay 1 receiver (RAOP). Buffer not measured for this family.",
+      "quirks": [
+        "Same D&M network platform and firmware family as the Denon AVR-X of the same year — see denon-avr-x-airplay1.",
+        "Starting AirPlay switches the input to the network/AirPlay source; changing input on the receiver silences the stream.",
+        "Models before the 2016 HEOS generation are not on the Marantz AirPlay 2 upgrade list (which starts at NR1508/NR1608/SR5012/SR6012/SR7012/AV7703; SR7011 and SR8012 also listed).",
+        "AirPlay only works when Network Control is 'Always On' or the receiver is already on."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g/n (2014–2015 models); none on 2011–2013 models",
+    "channelWidthsMHz": [],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "Setup menu > Network > Information on the on-screen display.",
+    "knownIssues": [
+      "2011–2013 models (e.g. NR1403, NR1504, NR1604, SR5007, SR5008, SR6007/6008, SR7007/7008) have no built-in Wi-Fi: AirPlay needs an Ethernet cable from the receiver to the router.",
+      "2014–2015 models (NR1605, NR1606, SR5009, SR5010 and siblings) have Wi-Fi on 2.4 GHz only, channels 1–11, WEP/WPA/WPA2-PSK (no WPA3, no 5 GHz).",
+      "Denon/Marantz receivers ship with 'Network Control' set to 'Off in Standby': when the receiver is switched off its network goes to sleep and it vanishes from AirPlay until someone presses power. 'Always On' keeps it reachable (and lets AirPlay wake it) at the cost of a few watts of standby power.",
+      "2.4 GHz-only Wi-Fi + one network name for both bands (Smart Connect / band steering) is a known source of dropouts for this class of device."
+    ],
+    "advice": [
+      "This receiver has an Ethernet port. Use a cable to the router if you can — older models (before 2014) only work wired.",
+      "In the receiver's Setup menu, set Network > Network Control to 'Always On' so it stays visible to AirPlay while switched off.",
+      "On Wi-Fi it only uses 2.4 GHz channels 1–11. If your router combines both bands under one name and the receiver drops out, give 2.4 GHz its own name and join the receiver to that.",
+      "Use WPA2 (AES) security for the network it joins — WPA3 is not supported."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://manuals.marantz.com/NR1605/NA/EN/GFNFSYbsjxinov.php",
+      "https://manuals.marantz.com/NR1606/NA/EN/GFNFSYbsjxinov.php",
+      "https://www.manualsdir.com/manuals/778425/marantz-sr5010.html?page=64",
+      "https://www.audioholics.com/av-receiver-reviews/marantz-nr1504-nr1604-pre",
+      "https://www.whathifi.com/news/slimline-marantz-nr1504-and-nr1604-network-av-receivers-hit-shops",
+      "https://www.pooraudiophile.com/2018/09/denon-marantz-heos-airplay2-compatibility-list.html",
+      "https://manuals.denon.com/avrx1700h/eu/en/OBAOSYixgozmlg.php",
+      "https://www.wireshark.org/download/automated/data/manuf"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for Marantz's pre-HEOS network receivers. Siblings: NR1403/NR1504/NR1604 and SR5007/SR5008/SR6007/SR6008/SR7007/SR7008 (2012–2013, Ethernet only), NR1605/NR1506/NR1606 and SR5009/SR5010/SR6009/SR6010/SR7009/SR7010 (2014–2015, 2.4 GHz Wi-Fi on the models with built-in Wi-Fi). The 2016 NR1607/SR5011 era sits on the boundary: some received AirPlay 2 (SR7011), most did not; their Wi-Fi is probably dual-band like the Denon AVR-X1300W but that is inferred, not documented. HEOS-era Marantz receivers belong with denon-avr-x-heos. Whether every 2014–2015 SR model has built-in Wi-Fi (vs. Ethernet only) was not confirmed per model. Never verified on hardware."
+}

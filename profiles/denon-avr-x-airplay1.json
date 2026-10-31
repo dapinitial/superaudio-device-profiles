@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "denon-avr-x-airplay1",
+  "displayName": "Denon AVR-X (AirPlay 1 generation, 2013–2016)",
+  "manufacturer": "Denon",
+  "model": "AVR-X series 2013–2016 (X1000…X4000, X1100W…X4100W, X1200W…X4200W, X1300W/X2300W/X3300W)",
+  "firstRelease": 2013,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "AVR-X"
+    ],
+    "macOUI": [
+      "00:05:CD",
+      "00:06:78",
+      "8C:A9:6F"
+    ]
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "encryption": {
+        "et": 0,
+        "fallback": "et=1"
+      },
+      "buffer": "AirPlay 1 receiver (RAOP). Receiver buffer not measured for this family; expect the standard ~2 s AirPlay 1 buffer plus the AVR's own DSP/room-correction delay.",
+      "quirks": [
+        "Starting AirPlay switches the receiver's input to 'Online Music' (or 'AirPlay' on some models) — if someone changes input on the receiver, the stream keeps arriving but is not heard.",
+        "Advertised over Bonjour as an AirPlay 1 (_raop._tcp) receiver; model strings in the name/TXT are not verified — match on 'Denon' / 'AVR-X'.",
+        "Not on Denon's AirPlay 2 upgrade list (that list starts with the 2017 X*400H generation, plus the 2016 AVR-X6300H). These units stay AirPlay 1 forever.",
+        "AirPlay only works when Network Control is 'Always On' or the receiver is already powered on (see network.knownIssues)."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g/n (2014–2015 'W' models); 802.11a/b/g/n dual-band from 2016 (X1300W/X2300W)",
+    "channelWidthsMHz": [],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": "Setup menu > Network > Information / Diagnostics on the TV on-screen display (connection, IP, signal for Wi-Fi models).",
+    "knownIssues": [
+      "2013 models (AVR-X1000, X2000, X3000, X4000) have no built-in Wi-Fi at all — Ethernet only (an external Wi-Fi bridge was the only wireless option).",
+      "2014 and 2015 'W' models (X1100W, X2100W, X1200W, X2200W …) have Wi-Fi on 2.4 GHz only, channels 1–11, WPA/WPA2-PSK (no WPA3). They cannot see a 5 GHz-only network or a 2.4 GHz network on channels 12–13.",
+      "2016 models (X1300W, X2300W, X3300W) added 5 GHz, but only on channels 36–48 and 149–165 per Denon's spec page — no DFS channels (52–144). If the router parks 5 GHz on a DFS channel, these receivers fall back to 2.4 GHz or drop.",
+      "Denon/Marantz receivers ship with 'Network Control' set to 'Off in Standby': when the receiver is switched off its network goes to sleep and it vanishes from AirPlay until someone presses power. 'Always On' keeps it reachable (and lets AirPlay wake it) at the cost of a few watts of standby power.",
+      "When the 2.4 GHz and 5 GHz networks share one name (Smart Connect / band steering), the 2.4 GHz-only models can be pushed off or flap between access points — same failure mode as other 2.4 GHz-only AirPlay 1 speakers."
+    ],
+    "advice": [
+      "This receiver has an Ethernet port. A cable to the router is the most reliable option and removes every Wi-Fi problem below.",
+      "In the receiver's Setup menu, set Network > Settings > Network Control (on some models 'Network Standby') to 'Always On', otherwise it disappears from AirPlay whenever it is switched off.",
+      "On Wi-Fi, 2014–2015 models only use 2.4 GHz channels 1–11. If your router combines both bands under one name and the receiver drops out, give 2.4 GHz its own network name and join the receiver to that.",
+      "2016 models can use 5 GHz, but not the 'DFS' channels (52–144). If you want it on 5 GHz, set the router's 5 GHz channel to 36–48 or 149–165.",
+      "Use WPA2 (AES) security for the network the receiver joins — it does not support WPA3."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://manuals.denon.com/AVRX1100W/NA/EN/GFNFSYbsjxinov.php",
+      "https://manuals.denon.com/AVRX1200W/NA/EN/GFNFSYbsjxinov.php",
+      "https://manuals.denon.com/AVRX1300W/NA/EN/GFNFSYbsjxinov.php",
+      "https://manuals.denon.com/AVRX1100W/NA/EN/GFNFSYjfglxuxr.php",
+      "https://manuals.denon.com/avrx1700h/eu/en/OBAOSYixgozmlg.php",
+      "https://www.audioholics.com/av-receiver-reviews/denon-avr-x1000-x2000-pre",
+      "https://www.crutchfield.com/ISEO-rccbcspd/p_033AVX2000/Denon-AVR-X2000-IN-Command.html?avf=N",
+      "https://www.pooraudiophile.com/2018/09/denon-marantz-heos-airplay2-compatibility-list.html",
+      "https://www.wireshark.org/download/automated/data/manuf"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "One profile for the Denon AVR-X line before HEOS/AirPlay 2. Siblings: AVR-X1000/X2000/X3000/X4000 (2013, Ethernet only), AVR-X1100W/X2100W/X3100W/X4100W (2014, 2.4 GHz Wi-Fi), AVR-X1200W/X2200W/X3200W/X4200W (2015, 2.4 GHz Wi-Fi), AVR-X1300W/X2300W/X3300W (2016, dual-band, no DFS). The AVR-S 'W' models of the same years share the network hardware. Successor family: denon-avr-x-heos. Marantz equivalent: marantz-nr-sr-airplay1. MAC OUIs are D&M Holdings' registry entries; Wi-Fi modules may carry a module vendor's OUI instead. Never verified on hardware."
+}

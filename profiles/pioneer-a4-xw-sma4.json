@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "pioneer-a4-xw-sma4",
+  "displayName": "Pioneer A4 (XW-SMA4)",
+  "manufacturer": "Pioneer",
+  "model": "A4 / XW-SMA4",
+  "firstRelease": 2012,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "XW-SMA4",
+      "SMA4"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "AirPlay 1 receiver; also DLNA 1.5 renderer (DMR) and HTC Connect. Siblings XW-SMA1 (A1) and XW-SMA3 (A3) share the same operating manual and network spec.",
+        "'Quick Start Mode' keeps it discoverable on the network while powered off.",
+        "Wireless Direct mode (speaker hosts its own network) is unencrypted and meant only as a temporary fallback; it is not on your home network then. Turning the unit off returns it to the previous network."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz"
+    ],
+    "wifiStandard": "802.11b/g",
+    "channelWidthsMHz": [
+      20
+    ],
+    "dfsChannels": false,
+    "wpa3": false,
+    "ethernet": null,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Pioneer operating instructions list IEEE 802.11b/g on 2.4 GHz (the shared A1/A3/A4 spec table).",
+      "Setup by WPS push-button (press the rear network-setup button, then the router's WPS button within 2 minutes) or by the speaker's setup network.",
+      "Ethernet: not confirmed either way in the sources found."
+    ],
+    "advice": [
+      "This speaker can only use 2.4 GHz Wi-Fi. If your router puts 2.4 GHz and 5 GHz under one network name (often called Smart Connect or band steering) and the speaker drops out or won't join, give the 2.4 GHz band its own name and connect the speaker to that.",
+      "Make sure your router's 2.4 GHz band allows older 802.11b/g devices.",
+      "Easiest setup is the router's WPS button; if your router has WPS turned off, use the speaker's own setup network instead.",
+      "If music cuts out in bursts, the 2.4 GHz air may be crowded: set your router's 2.4 GHz channel to 1, 6 or 11 (whichever neighbours use least) and its channel width to 20 MHz."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://usermanual.wiki/Pioneer/XW-SMA4.3449803423.pdf",
+      "https://www.libble.eu/pioneer-xw-sma4/online-manual-794704/?page=0045",
+      "https://www.manualslib.com/manual/680042/Pioneer-Xw-Sma4-K.html",
+      "https://manuals.plus/m/b9d26cf6b4d965577b6f0b8ddb3a00b6e79c4c8ef9be25b812a10e47ccb202d9"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. 2012 Pioneer wireless speaker (Andrew Jones-tuned, 40 W); discontinued. The spec table copy found online was partly garbled, so treat 802.11b/g as strong but not certain."
+}

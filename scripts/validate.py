@@ -102,6 +102,32 @@ def validate(path, schema):
             if en and vol["type"] not in en:
                 errors.append(f"sink.volumeScale.type '{vol['type']}' not in {en}")
 
+    net = p.get("network")
+    if isinstance(net, dict):
+        nd = defs.get("network", {})
+        for req in nd.get("required", []):
+            if req not in net:
+                errors.append(f"network missing required '{req}'")
+        np = nd.get("properties", {})
+        band_enum = np.get("wifiBands", {}).get("items", {}).get("enum", [])
+        for b in net.get("wifiBands", []):
+            if b not in band_enum:
+                errors.append(f"network.wifiBands '{b}' not in {band_enum}")
+        width_enum = np.get("channelWidthsMHz", {}).get("items", {}).get("enum", [])
+        for w in net.get("channelWidthsMHz", []):
+            if w not in width_enum:
+                errors.append(f"network.channelWidthsMHz '{w}' not in {width_enum}")
+        conf_enum = np.get("confidence", {}).get("enum", [])
+        if "confidence" in net and net["confidence"] not in conf_enum:
+            errors.append(f"network.confidence '{net['confidence']}' not in {conf_enum}")
+        unknown = set(net) - set(np)
+        if unknown:
+            errors.append(f"network has unknown field(s) {sorted(unknown)}")
+        if net.get("confidence") in ("documented", "community") and not net.get("sources"):
+            errors.append("network.confidence claims sources but network.sources is empty")
+    elif net is not None:
+        errors.append("network must be an object or null")
+
     if p.get("verifiedBy") and not p.get("verifiedDate"):
         errors.append("verifiedBy is non-empty but verifiedDate is null")
     match = p.get("match", {})

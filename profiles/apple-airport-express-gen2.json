@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "apple-airport-express-gen2",
+  "displayName": "Apple AirPort Express (gen 2)",
+  "manufacturer": "Apple",
+  "model": "AirPort Express 802.11n (2nd generation, A1392)",
+  "firstRelease": 2012,
+  "lastFirmware": null,
+  "match": {
+    "bonjourServiceType": "_raop._tcp",
+    "modelHints": [
+      "AirPort10",
+      "AirPort Express"
+    ],
+    "macOUI": []
+  },
+  "roles": {
+    "sink": {
+      "protocol": "airplay1",
+      "codec": {
+        "format": "alac",
+        "sampleRate": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "compressed": true
+      },
+      "quirks": [
+        "Speaks AirPlay 1 (RAOP over _raop._tcp) like the gen 1; firmware 7.8 (Aug 2018) added AirPlay 2 on this model only — the gen 1 (A1264) never got it.",
+        "Expected to keep accepting legacy RAOP after 7.8 (third-party AirPlay 1 senders such as OwnTone still target it); not verified on hardware by this repo.",
+        "TXT am= model string is reported as 'AirPort10,115' in community receiver lists — treat as a hint, not verified.",
+        "Analog + optical mini-Toslink combo output; the speaker it drives sets the final volume, so the dB scale here only covers the AirPort's own attenuation.",
+        "Apple discontinued AirPort hardware in April 2018; firmware is frozen (7.8.x), so there is no fix coming for newer router features."
+      ],
+      "volumeScale": {
+        "type": "dB",
+        "min": -30.0,
+        "max": 0.0,
+        "muted": -144.0
+      },
+      "knownFirmware": []
+    },
+    "control": null
+  },
+  "network": {
+    "wifiBands": [
+      "2.4GHz",
+      "5GHz"
+    ],
+    "wifiStandard": "802.11n (Wi-Fi 4), simultaneous dual-band",
+    "dfsChannels": null,
+    "wpa3": false,
+    "ethernet": true,
+    "meshRadio": null,
+    "diagnostics": null,
+    "knownIssues": [
+      "Joins an existing network as a client ('Join a wireless network' mode) or extends it; in client mode it uses whichever band the router offers under that name.",
+      "Two 10/100 Ethernet ports (WAN + LAN). Wired is the most reliable way to feed it AirPlay.",
+      "No WPA3 support — AirPort firmware stopped before WPA3 existed (inferred from the frozen 7.8.x firmware). A WPA3-only network will not accept it.",
+      "Setup and reconfiguration need AirPort Utility (Mac or iOS); the Home app sometimes failed to add it after the AirPlay 2 update."
+    ],
+    "advice": [
+      "If you can, plug the AirPort Express into your router or a mesh point with an Ethernet cable — it is the steadiest way to stream to it.",
+      "It cannot join a WPA3-only network. If your router is set to WPA3 only, switch it to the mixed 'WPA2/WPA3' setting.",
+      "On Wi-Fi it can use 2.4 GHz or 5 GHz. If it keeps dropping, give the two bands separate names and put it on 5 GHz if the signal is good there.",
+      "It is configured with AirPort Utility, not the Home app — use that to change which network it joins."
+    ],
+    "confidence": "documented",
+    "sources": [
+      "https://support.apple.com/112421",
+      "https://en.wikipedia.org/wiki/AirPort_Express",
+      "https://www.macrumors.com/2018/08/28/airport-express-firmware-airplay-2/",
+      "https://tidbits.com/2018/08/28/apple-adds-airplay-2-to-the-discontinued-airport-express/"
+    ],
+    "researchedDate": "2026-10-28"
+  },
+  "verifiedBy": [],
+  "verifiedDate": null,
+  "contributedDate": "2026-10-28",
+  "notes": "SEED PROFILE from public sources, not verified on hardware. The 2012 white square AirPort Express (MC414LL/A, A1392), discontinued April 2018. Unlike the gen 1 it has simultaneous dual-band radios and two Ethernet ports, and firmware 7.8 made it an AirPlay 2 receiver. SuperAudio drives it over AirPlay 1 (RAOP); the AirPlay 2 path is not needed for it. DFS (5 GHz ch 52–144) support is not documented."
+}
