@@ -17,7 +17,7 @@ This is the substrate for SuperAudio's M6.5 Claude Skill — an AI-assisted onbo
 | Bowers & Wilkins A5 | ✅ Verified on hardware | David Puerto, 2026-05-14 |
 | Bowers & Wilkins A7 | ✅ Verified on hardware | David Puerto, 2026-05-14 |
 | Sonos Playbar (gen 1) | ✅ Verified on hardware | David Puerto, 2026-05-15 |
-| Apple AirPort Express (gen 1) | 🟡 Seeded from public reverse-engineering (shairport-sync, libraop) | David Puerto, 2026-05-18 — not verified on hardware |
+| Apple AirPort Express (gen 1) | ✅ Verified on hardware | David Puerto, 2026-12-02 (seeded 2026-05-18 from shairport-sync, libraop) |
 
 ---
 

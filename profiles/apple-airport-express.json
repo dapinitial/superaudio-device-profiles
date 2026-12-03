@@ -89,8 +89,10 @@
     ],
     "researchedDate": "2026-10-28"
   },
-  "verifiedBy": [],
-  "verifiedDate": null,
+  "verifiedBy": [
+    "David Puerto"
+  ],
+  "verifiedDate": "2026-12-02",
   "contributedDate": "2026-05-18",
-  "notes": "SEED PROFILE — derived from public reverse-engineering references (shairport-sync, libraop, chevil/raop2_play). NOT verified on physical hardware. The B&W A5 / A7 profiles in this repo are the verified members of the AirPort-Express-derived family; this profile is included as the reference root."
+  "notes": "Verified on hardware by David Puerto (confirmed 2026-12-02): SuperAudio plays to it over AirPlay 1 (RAOP), in sync with the rest of the house. The profile began as a seed from public reverse-engineering references (shairport-sync, libraop, chevil/raop2_play); the firmware version on the tested unit and the encryption mode and latency it negotiated were not recorded with the verification, so those fields still carry the seed values. Reference root of the AirPort-Express-derived family (B&W A5 / A7)."
 }
